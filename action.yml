@@ -1,5 +1,5 @@
-name: "TAVARDT: HTTP Security & ENS & RGPD Art. 32 Auditor"
-description: "Audita cabeceras HTTP de seguridad según el ENS y el RGPD Art. 32."
+name: "TAVARDT: Auditor de Cabeceras HTTP, ENS & RGPD Art. 32"
+description: "Evalúa cabeceras HTTP de seguridad, HSTS y CSP conforme al ENS (RD 311/2022) y Art. 32 del RGPD."
 author: "TAVARDT"
 branding:
   icon: "shield"
