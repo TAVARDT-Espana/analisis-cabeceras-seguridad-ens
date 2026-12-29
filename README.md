@@ -30,15 +30,15 @@ Esquema Nacional de Seguridad (ENS, RD 311/2022), RGPD Art. 32 y LOPDGDD para se
 ## 2. Uso Rápido (CLI Sin Dependencias)
 
 ```bash
-python scanner.py https://ag.tavardt.com/es/
-python scanner.py https://ag.tavardt.com/es/ --markdown --strict
+python scanner.py https://su-sitio.es
+python scanner.py https://su-sitio.es --markdown --strict
 ```
 
 ```text
 ==============================================================
   TAVARDT: Auditor HTTP de Seguridad & ENS & RGPD Art. 32
 ==============================================================
-  Objetivo: https://ag.tavardt.com/es/
+  Objetivo: https://su-sitio.es
   Puntuación:  [####################] 100/100 (Nota A+)
   Estado: CONFORME (>= 80)
 ==============================================================
@@ -58,7 +58,7 @@ jobs:
     steps:
       - uses: TAVARDT-Espana/analisis-cabeceras-seguridad-ens@v1
         with:
-          target: https://ag.tavardt.com/es/
+          target: https://su-sitio.es
           strict: "true"
           format: "markdown"
 ```
@@ -100,7 +100,7 @@ Añada la GitHub Action con `strict: "true"` para bloquear despliegues con puntu
 ## Enlaces Útiles
 
 * **Analizador Web Gratuito:** https://tools.tavardt.com/es/analisis-cabeceras-seguridad/
-* **Portal Corporativo:** https://ag.tavardt.com/es/
+* **Portal Corporativo:** https://su-sitio.es
 * **Contacto Técnico:** https://ag.tavardt.com/es/contacto/
 
 ***
