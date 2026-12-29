@@ -6,7 +6,7 @@
 
 # Auditor de Cabeceras HTTP & ENS & RGPD Art. 32
 
-[![CI](https://github.com/TAVARDT-Espana/http-security-scanner-es/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-Espana/http-security-scanner-es/actions/workflows/ci.yml)
+[![CI](https://github.com/TAVARDT-Espana/analisis-cabeceras-seguridad-ens/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-Espana/analisis-cabeceras-seguridad-ens/actions/workflows/ci.yml)
 [![TAVARDT Diagnóstico Web](https://img.shields.io/badge/TAVARDT-Diagn%C3%B3stico%20Web-1e00ff.svg)](https://tools.tavardt.com/es/analisis-cabeceras-seguridad/)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -56,7 +56,7 @@ jobs:
   http-security:
     runs-on: ubuntu-latest
     steps:
-      - uses: TAVARDT-Espana/http-security-scanner-es@v1
+      - uses: TAVARDT-Espana/analisis-cabeceras-seguridad-ens@v1
         with:
           target: https://ag.tavardt.com/es/
           strict: "true"
