@@ -4,147 +4,109 @@
   </a>
 </p>
 
-# Escáner de Cabeceras de Seguridad HTTP
+# Auditor de Cabeceras HTTP & ENS & RGPD Art. 32
 
-[![Alcance de la Verificación Perimetral](https://img.shields.io/badge/TAVARDT-Diagn%C3%B3stico%20T%C3%A9cnico-5b3cf5.svg)](https://tools.tavardt.com/es/analisis-cabeceras-seguridad/)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/TAVARDT-Espana/http-security-scanner-es/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-Espana/http-security-scanner-es/actions/workflows/ci.yml)
+[![TAVARDT Diagnóstico Web](https://img.shields.io/badge/TAVARDT-Diagn%C3%B3stico%20Web-1e00ff.svg)](https://tools.tavardt.com/es/analisis-cabeceras-seguridad/)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Herramienta de auditoría técnica de cabeceras HTTP alineada con el Esquema Nacional de Seguridad (ENS) y el RGPD para plataformas web en España.
-
-Diseñado y mantenido por la práctica de ciberdefensa de **TAVARDT** para infraestructuras digitales españolas.
+Esquema Nacional de Seguridad (ENS, RD 311/2022), RGPD Art. 32 y LOPDGDD para seguridad perimetral en España
 
 ***
 
-## 1. Alcance de la Verificación Perimetral
+## 1. Alcance Técnico y Normativo
 
-Esta utilidad de línea de comandos audita las directivas esenciales de protección del navegador y configuración de transporte seguro:
-
-* **Strict-Transport-Security (HSTS):** Obliga al uso de conexiones cifradas mediante HTTPS y evita ataques de degradación de protocolo y SSL-stripping.
-* **Content-Security-Policy (CSP):** Previene ataques de inyección de scripts (XSS) y restringe los orígenes autorizados para la carga de recursos.
-* **X-Frame-Options:** Protege contra ataques de clickjacking regulando los permisos de integración en elementos frame e iframe.
-* **X-Content-Type-Options:** Bloquea vulnerabilidades de interpretación errónea de tipos MIME en navegadores cliente.
-* **Referrer-Policy:** Protege parámetros sensibles contenidos en rutas de URL contra filtraciones hacia orígenes externos.
-* **Permissions-Policy:** Aplica control de mínimo privilegio sobre interfaces de hardware y sensores del navegador (cámara, micrófono, geolocalización).
-
-***
-
-## 2. Matriz de Línea Base Defensiva y Mitigación de Riesgos
-
-<table>
-  <thead>
-    <tr>
-      <th>Cabecera de Seguridad</th>
-      <th>Vector de Riesgo Mitigado</th>
-      <th>Comportamiento por Defecto (Ausente)</th>
-      <th>Línea Base Recomendada</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Strict-Transport-Security</strong></td>
-      <td>Ataques de SSL-stripping y degradación HTTP</td>
-      <td>Conexión inicial establecida mediante HTTP en claro</td>
-      <td><code>max-age=31536000; includeSubDomains; preload</code></td>
-    </tr>
-    <tr>
-      <td><strong>Content-Security-Policy</strong></td>
-      <td>Cross-Site Scripting (XSS) e inyección de datos</td>
-      <td>Ejecución indiscriminada de scripts de cualquier origen</td>
-      <td>Declaración explícita de orígenes seguros de scripts</td>
-    </tr>
-    <tr>
-      <td><strong>X-Frame-Options</strong></td>
-      <td>Clickjacking e incrustación maliciosa en iframes</td>
-      <td>Página incrustable en cualquier portal externo</td>
-      <td><code>DENY</code> o <code>SAMEORIGIN</code></td>
-    </tr>
-    <tr>
-      <td><strong>X-Content-Type-Options</strong></td>
-      <td>MIME-sniffing y confusión de tipos de archivo</td>
-      <td>El navegador interpreta archivos no ejecutables como código</td>
-      <td><code>nosniff</code></td>
-    </tr>
-    <tr>
-      <td><strong>Referrer-Policy</strong></td>
-      <td>Filtración de parámetros y tokens en URLs</td>
-      <td>Ruta completa de URL transmitida a otros dominios</td>
-      <td><code>strict-origin-when-cross-origin</code></td>
-    </tr>
-    <tr>
-      <td><strong>Permissions-Policy</strong></td>
-      <td>Acceso no autorizado a sensores de hardware</td>
-      <td>Funciones de hardware expuestas sin control perimetral</td>
-      <td>Restricción explícita de cámara, micrófono y ubicación</td>
-    </tr>
-  </tbody>
-</table>
+* **Strict-Transport-Security (HSTS)** (`max-age >= 15552000s`)
+* **Content-Security-Policy (CSP)**
+* **Protección Anti-Clickjacking (X-Frame-Options / frame-ancestors)**
+* **X-Content-Type-Options (nosniff)**
+* **Referrer-Policy**
+* **Permissions-Policy**
+* **Ocultación de Versión de Servidor (Server / X-Powered-By)**
 
 ***
 
-## 3. Guía de Inicio Rápido y Automatización
-
-Ejecute esta herramienta directamente mediante Python sin necesidad de librerías de terceros:
+## 2. Uso Rápido (CLI Sin Dependencias)
 
 ```bash
-python scanner.py ejemplo.es
+python scanner.py https://ag.tavardt.com/es/
+python scanner.py https://ag.tavardt.com/es/ --markdown --strict
 ```
 
-El motor de auditoría evalúa las respuestas perimetrales de forma determinista:
-
-* **Librería Estándar Nativa:** Funciona exclusivamente con las bibliotecas estándar de Python (`urllib.request`), requiriendo cero dependencias externas.
-* **Puntuación Determinista:** Evalúa las seis cabeceras fundamentales de forma insensible a mayúsculas y emite una calificación entera de cero a seis.
-* **Compatibilidad con CI/CD:** Se integra con facilidad en etapas de despliegue continuo y validaciones de seguridad perimetral.
-
-***
-
-## 4. Preguntas Frecuentes (FAQ Técnico)
-
-### 1. ¿De qué manera la ausencia de HSTS expone a los usuarios a ataques de SSL-stripping?
-Sin Strict-Transport-Security, los navegadores inician conexiones mediante HTTP en texto claro antes de recibir la redirección HTTPS. Intermediarios maliciosos en la red pueden interceptar esta solicitud inicial, suprimir el cifrado y capturar credenciales en tránsito.
-
-### 2. ¿Cuál es la función defensiva principal de Content-Security-Policy (CSP)?
-Content-Security-Policy actúa como un mecanismo de defensa en profundidad contra Cross-Site Scripting (XSS) e inyección de datos. Declara orígenes confiables para la carga de scripts, estilos e imágenes, impidiendo la ejecución de código no autorizado en el cliente.
-
-### 3. ¿Cómo protege X-Frame-Options a las aplicaciones frente a ataques de clickjacking?
-X-Frame-Options indica al navegador si una página puede ser embebida dentro de elementos frame, iframe u object. Configurar esta directiva como DENY o SAMEORIGIN evita que plataformas externas superpongan capas invisibles para capturar clics de los usuarios.
-
-### 4. ¿Por qué resulta indispensable Permissions-Policy para la privacidad del usuario?
-Permissions-Policy restringe el acceso del navegador a interfaces de hardware sensibles, tales como cámara, micrófono y geolocalización. La configuración de esta cabecera impide que scripts externos accedan a sensores del dispositivo sin autorización deliberada.
-
-### 5. ¿Puede este escáner de cabeceras integrarse en flujos de trabajo de CI/CD automatizados?
-Sí, `scanner.py` opera nativamente utilizando bibliotecas estándar de Python sin dependencias externas. Proporciona una puntuación determinista y diagnósticos directos, permitiendo su integración sencilla en etapas de control de calidad y despliegue continuo.
+```text
+==============================================================
+  TAVARDT: Auditor HTTP de Seguridad & ENS & RGPD Art. 32
+==============================================================
+  Objetivo: https://ag.tavardt.com/es/
+  Puntuación:  [####################] 100/100 (Nota A+)
+  Estado: CONFORME (>= 80)
+==============================================================
+```
 
 ***
 
-## 5. Herramientas Técnicas Online (España)
+## 3. Automatización en GitHub Actions (CI/CD)
 
-Audite su infraestructura pública mediante la suite de diagnóstico de TAVARDT:
+```yaml
+name: HTTP Security Audit
+on: [push, pull_request]
 
-* [Validador de Consent Mode v2 y RGPD](https://tools.tavardt.com/es/validador-consent-mode-v2-rgpd/)
-* [Verificador DMARC y Correo Electrónico](https://tools.tavardt.com/es/verificador-dmarc-correo/)
-* [Escáner de Archivos Expuestos](https://tools.tavardt.com/es/escaneo-archivos-expuestos/)
-* [Portal de Diagnóstico Técnico España](https://tools.tavardt.com/es/)
+jobs:
+  http-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: TAVARDT-Espana/http-security-scanner-es@v1
+        with:
+          target: https://ag.tavardt.com/es/
+          strict: "true"
+          format: "markdown"
+```
 
 ***
 
-## 6. Consultoría y Blindaje Técnico en España
+## 4. Pruebas Automatizadas
 
-Para auditoría técnica de cumplimiento del ENS, pruebas de penetración ofensiva y respuesta ante incidentes en Madrid, Barcelona o Valencia, contacte con **TAVARDT**.
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+***
+
+## 5. Preguntas Frecuentes (FAQ Legal y Técnico)
+
+### 1. ¿Cómo se vinculan las cabeceras HTTP con el ENS y el RGPD Art. 32?
+
+El ENS (RD 311/2022) y el Art. 32 del RGPD exigen medidas técnicas de protección en tránsito y mitigación de inyección de código. HSTS, CSP y `nosniff` cubren la capa HTTP perimetral.
+
+### 2. ¿Por qué se penaliza mostrar versiones en `Server` o `X-Powered-By`?
+
+Las guías del CCN-CERT recomiendan ocultar versiones exactas de servidores y lenguajes para dificultar la enumeración automatizada de vulnerabilidades.
+
+### 3. ¿Sirve `CSP frame-ancestors` como alternativa a `X-Frame-Options`?
+
+Sí. El auditor valida positivamente cualquiera de las dos directivas para prevenir clickjacking.
+
+### 4. ¿Cuál es el `max-age` mínimo evaluado para HSTS?
+
+Se exige al menos `15552000` segundos (6 meses), recomendando `31536000` (1 año).
+
+### 5. ¿Cómo automatizar la verificación en GitHub Actions?
+
+Añada la GitHub Action con `strict: "true"` para bloquear despliegues con puntuación inferior a 80/100.
 
 ***
 
 ## Enlaces Útiles
 
+* **Analizador Web Gratuito:** https://tools.tavardt.com/es/analisis-cabeceras-seguridad/
 * **Portal Corporativo:** https://ag.tavardt.com/es/
-* **Suite de Diagnóstico:** https://tools.tavardt.com/es/
 * **Contacto Técnico:** https://ag.tavardt.com/es/contacto/
 
 ***
 
-### Licencia
-Distribuido bajo la Licencia MIT.
+## Licencia
 
-***
+Distribuido bajo la Licencia MIT. Consulte [LICENSE](LICENSE).
 
-© 2026 TAVARDT. Todos los derechos reservados.
+© 2026 TAVARDT.
