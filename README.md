@@ -109,4 +109,4 @@ Añada la GitHub Action con `strict: "true"` para bloquear despliegues con puntu
 
 Distribuido bajo la Licencia MIT. Consulte [LICENSE](LICENSE).
 
-© 2026 TAVARDT.
+© 2027 TAVARDT.
